@@ -50,7 +50,8 @@ export type WebviewMessage =
   | UpdateRegionMessage
   | DeleteRegionMessage
   | RenameRegionMessage
-  | PickImageMessage;
+  | PickImageMessage
+  | UpdateSettingsMessage;
 
 export interface ReadyMessage {
   type: 'ready';
@@ -102,6 +103,11 @@ export interface PickImageMessage {
   type: 'pickImage';
 }
 
+export interface UpdateSettingsMessage {
+  type: 'updateSettings';
+  settings: EditorSettings;
+}
+
 // Shared types
 export interface ImageInfo {
   base64: string;
@@ -115,4 +121,5 @@ export type ImageDataMap = Record<string, ImageInfo>;
 export interface EditorSettings {
   gridSize: number;
   showGridByDefault: boolean;
+  showLabelsByDefault: boolean;
 }

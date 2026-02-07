@@ -1,5 +1,7 @@
 import * as vscode from 'vscode';
+import * as path from 'path';
 import { AtlasEditorProvider } from './atlasEditorProvider';
+import { createEmptyAtlas, createTexture } from './types/atlas';
 
 export function activate(context: vscode.ExtensionContext): void {
   // Register custom editor for .atlas.json files
@@ -33,8 +35,35 @@ export function deactivate(): void {
  * Creates a new .atlas.json file for a given PNG image.
  */
 async function createAtlasForImage(imageUri: vscode.Uri): Promise<void> {
-  // Implementation in Task 24
-  vscode.window.showInformationMessage(
-    `Create atlas for: ${imageUri.fsPath}`
-  );
+  const imageDir = path.dirname(imageUri.fsPath);
+  const imageBaseName = path.basename(imageUri.fsPath, path.extname(imageUri.fsPath));
+
+  const defaultAtlasName = `${imageBaseName}.atlas.json`;
+  const defaultAtlasPath = path.join(imageDir, defaultAtlasName);
+
+  const atlasUri = await vscode.window.showSaveDialog({
+    defaultUri: vscode.Uri.file(defaultAtlasPath),
+    filters: {
+      'Atlas Files': ['atlas.json'],
+    },
+    title: 'Create Sprite Atlas',
+  });
+
+  if (!atlasUri) {
+    return;
+  }
+
+  const atlasDir = path.dirname(atlasUri.fsPath);
+  const relativeImagePath = path.relative(atlasDir, imageUri.fsPath);
+
+  const atlas = createEmptyAtlas();
+  atlas.textures.push(createTexture(relativeImagePath));
+
+  const atlasContent = JSON.stringify(atlas, null, 2);
+  const encoder = new TextEncoder();
+  await vscode.workspace.fs.writeFile(atlasUri, encoder.encode(atlasContent));
+
+  await vscode.commands.executeCommand('vscode.openWith', atlasUri, 'spriteAtlas.atlasEditor');
+
+  vscode.window.showInformationMessage(`Created atlas: ${path.basename(atlasUri.fsPath)}`);
 }

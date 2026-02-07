@@ -1,0 +1,21 @@
+{
+  "textures": [
+    {
+      "filename": "copy1.png",
+      "frames": {
+        "fauna1": {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 16,
+            "h": 16
+          }
+        }
+      }
+    }
+  ],
+  "meta": {
+    "dataformat": "monogame-extended",
+    "version": "1.2"
+  }
+}

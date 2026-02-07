@@ -4,6 +4,24 @@
   "description": "Visual editor for MonoGame.Extended sprite atlas files",
   "version": "0.1.0",
   "publisher": "your-publisher-name",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/vscode-sprite-atlas-editor"
+  },
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "keywords": [
+    "sprite",
+    "atlas",
+    "texture",
+    "monogame",
+    "game development",
+    "pixel art"
+  ],
+  "license": "MIT",
   "engines": {
     "vscode": "^1.74.0"
   },
@@ -49,6 +67,11 @@
           "type": "boolean",
           "default": true,
           "description": "Show grid overlay by default"
+        },
+        "spriteAtlas.showLabelsByDefault": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show region labels on the canvas by default"
         }
       }
     }
