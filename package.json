@@ -44,6 +44,11 @@
         "command": "spriteAtlas.createAtlas",
         "title": "Create Sprite Atlas",
         "category": "Sprite Atlas"
+      },
+      {
+        "command": "spriteAtlas.openRaw",
+        "title": "Open Raw JSON",
+        "category": "Sprite Atlas"
       }
     ],
     "menus": {
@@ -52,6 +57,17 @@
           "command": "spriteAtlas.createAtlas",
           "when": "resourceExtname == .png",
           "group": "navigation"
+        },
+        {
+          "command": "spriteAtlas.openRaw",
+          "when": "resourceFilename =~ /\\.atlas\\.json$/",
+          "group": "navigation@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "spriteAtlas.openRaw",
+          "when": "false"
         }
       ]
     },

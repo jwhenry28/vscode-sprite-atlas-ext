@@ -24,6 +24,15 @@ export function activate(context: vscode.ExtensionContext): void {
   );
   context.subscriptions.push(createAtlasDisposable);
 
+  // Register command to open atlas as raw JSON
+  const openRawDisposable = vscode.commands.registerCommand(
+    'spriteAtlas.openRaw',
+    async (uri: vscode.Uri) => {
+      await vscode.commands.executeCommand('vscode.openWith', uri, 'default');
+    }
+  );
+  context.subscriptions.push(openRawDisposable);
+
   console.log('Sprite Atlas Editor is now active');
 }
 
